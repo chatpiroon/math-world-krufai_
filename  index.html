@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math World with Kru Fai | โลกคณิตกับครูฝ้าย</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0e2e;
+    --deep: #0d1545;
+    --blue: #1a2b8f;
+    --indigo: #3b4fd8;
+    --violet: #6c43e8;
+    --cyan: #00c9ff;
+    --sky: #38bdf8;
+    --mint: #00f5d4;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+    --text: #e8eeff;
+    --text-dim: #8a9bcc;
+    --card-bg: rgba(15,20,60,0.85);
+    --translation: #38bdf8;
+    --reflection: #4ade80;
+    --rotation: #fb923c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+  }
+
+  .lab-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    border-radius: 100px;
+    padding: 6px 18px;
+    margin-bottom: 1.4rem;
+    background: rgba(0,201,255,0.08);
+    animation: pulse-border 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,201,255,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(0,201,255,0); }
+  }
+
+  .hero-title-th {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #fff 30%, var(--cyan) 70%, var(--violet) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-title-en {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin: 0 auto 2.8rem;
+    line-height: 1.7;
+  }
+
+  .menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1rem 1.8rem;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #fff;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+  }
+
+  .menu-btn:hover::before { opacity: 1; }
+  .menu-btn:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+
+  .menu-btn.translation { border-color: var(--translation); }
+  .menu-btn.translation::before { background: linear-gradient(135deg, rgba(56,189,248,0.15), transparent); }
+  .menu-btn.translation:hover { box-shadow: 0 16px 40px rgba(56,189,248,0.25); }
+
+  .menu-btn.reflection { border-color: var(--reflection); }
+  .menu-btn.reflection::before { background: linear-gradient(135deg, rgba(74,222,128,0.15), transparent); }
+  .menu-btn.reflection:hover { box-shadow: 0 16px 40px rgba(74,222,128,0.25); }
+
+  .menu-btn.rotation { border-color: var(--rotation); }
+  .menu-btn.rotation::before { background: linear-gradient(135deg, rgba(251,146,60,0.15), transparent); }
+  .menu-btn.rotation:hover { box-shadow: 0 16px 40px rgba(251,146,60,0.25); }
+
+  .menu-btn.advanced { border-color: var(--violet); }
+  .menu-btn.advanced::before { background: linear-gradient(135deg, rgba(108,67,232,0.15), transparent); }
+  .menu-btn.advanced:hover { box-shadow: 0 16px 40px rgba(108,67,232,0.25); }
+
+  .menu-btn.quiz-btn { border-color: var(--mint); }
+  .menu-btn.quiz-btn::before { background: linear-gradient(135deg, rgba(0,245,212,0.15), transparent); }
+  .menu-btn.quiz-btn:hover { box-shadow: 0 16px 40px rgba(0,245,212,0.25); }
+
+  .menu-btn.summary-btn { border-color: #f472b6; }
+  .menu-btn.summary-btn::before { background: linear-gradient(135deg, rgba(244,114,182,0.15), transparent); }
+  .menu-btn.summary-btn:hover { box-shadow: 0 16px 40px rgba(244,114,182,0.25); }
+
+  .btn-icon { font-size: 1.4rem; }
+
+  /* ===== SECTION ===== */
+  .section {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    position: relative;
+  }
+
+  .section.active { display: block; }
+
+  .section-header {
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    padding: 5px 14px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .tag-blue { background: rgba(56,189,248,0.15); color: var(--translation); border: 1px solid var(--translation); }
+  .tag-green { background: rgba(74,222,128,0.15); color: var(--reflection); border: 1px solid var(--reflection); }
+  .tag-orange { background: rgba(251,146,60,0.15); color: var(--rotation); border: 1px solid var(--rotation); }
+  .tag-violet { background: rgba(108,67,232,0.15); color: #a78bfa; border: 1px solid #7c3aed; }
+  .tag-mint { background: rgba(0,245,212,0.15); color: var(--mint); border: 1px solid var(--mint); }
+  .tag-pink { background: rgba(244,114,182,0.15); color: #f472b6; border: 1px solid #f472b6; }
+
+  .section-title {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.8rem;
+    backdrop-filter: blur(16px);
+    margin-bottom: 1.4rem;
+  }
+
+  .card-title {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .formula-box {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 12px;
+    padding: 1rem 1.4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--cyan);
+    margin: 0.8rem 0;
+    line-height: 1.8;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+
+  @media (max-width: 680px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* ===== INPUTS ===== */
+  .input-group {
+    margin-bottom: 1rem;
+  }
+
+  .input-label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+    display: block;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .coord-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 0.7rem;
+  }
+
+  .coord-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--cyan);
+    width: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  input[type="number"], input[type="text"], select {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: #fff;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.9rem;
+    font-family: 'Space Mono', monospace;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 80px;
+  }
+
+  input[type="number"]:focus, select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,201,255,0.15);
+  }
+
+  select { width: auto; cursor: pointer; }
+
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 0.8rem 0;
+  }
+
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+
+  .radio-opt:hover { border-color: var(--reflection); }
+  .radio-opt input { display: none; }
+  .radio-opt.selected { border-color: var(--reflection); background: rgba(74,222,128,0.1); color: var(--reflection); }
+
+  /* ===== BUTTONS ===== */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.25s;
+    color: #fff;
+  }
+
+  .btn-blue { background: linear-gradient(135deg, var(--indigo), var(--cyan)); }
+  .btn-blue:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(56,189,248,0.3); }
+
+  .btn-green { background: linear-gradient(135deg, #16a34a, #4ade80); }
+  .btn-green:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,222,128,0.3); }
+
+  .btn-orange { background: linear-gradient(135deg, #c2410c, #fb923c); }
+  .btn-orange:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(251,146,60,0.3); }
+
+  .btn-violet { background: linear-gradient(135deg, var(--violet), #a78bfa); }
+  .btn-violet:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,67,232,0.3); }
+
+  .btn-outline {
+    padding: 0.6rem 1.4rem;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-outline:hover { border-color: #fff; color: #fff; }
+
+  /* ===== CANVAS ===== */
+  .canvas-wrap {
+    position: relative;
+    background: rgba(0,0,0,0.5);
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+  }
+
+  canvas.graph { display: block; width: 100%; max-height: 400px; }
+
+  .canvas-controls {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.7rem;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(0,0,0,0.25);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .zoom-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    cursor: pointer;
+    color: #fff;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .zoom-btn:hover { background: rgba(255,255,255,0.15); }
+
+  .coord-info {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-left: auto;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-q {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.8rem;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.4s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .quiz-q-text {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.05rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  @media (max-width: 500px) {
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+
+  .quiz-opt-btn {
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .quiz-opt-btn:hover:not(:disabled) { border-color: var(--cyan); background: rgba(0,201,255,0.1); }
+  .quiz-opt-btn.correct { border-color: #4ade80; background: rgba(74,222,128,0.2); color: #4ade80; }
+  .quiz-opt-btn.wrong { border-color: #f87171; background: rgba(248,113,113,0.2); color: #f87171; }
+  .quiz-opt-btn:disabled { cursor: default; }
+
+  .quiz-score-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--card-bg);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+  }
+
+  .score-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .score-label {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+  }
+
+  /* ===== SUMMARY INFOGRAPHIC ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .info-card {
+    border-radius: 20px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card.t-blue {
+    background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(59,79,216,0.12));
+    border: 1px solid rgba(56,189,248,0.3);
+  }
+
+  .info-card.t-green {
+    background: linear-gradient(135deg, rgba(74,222,128,0.15), rgba(22,163,74,0.12));
+    border: 1px solid rgba(74,222,128,0.3);
+  }
+
+  .info-card.t-orange {
+    background: linear-gradient(135deg, rgba(251,146,60,0.15), rgba(194,65,12,0.12));
+    border: 1px solid rgba(251,146,60,0.3);
+  }
+
+  .info-icon { font-size: 2.4rem; margin-bottom: 0.8rem; }
+
+  .info-title {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+
+  .info-item span.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.45rem;
+  }
+
+  /* ===== BACK BTN ===== */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    margin-bottom: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .back-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: rgba(0,0,0,0.5);
+    border-top: 1px solid var(--glass-border);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-dim);
+  }
+
+  footer .dev-name {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  footer .dev-school {
+    color: var(--cyan);
+    font-size: 0.9rem;
+  }
+
+  .footer-icons {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 6px rgba(0,201,255,0.5));
+  }
+
+  /* ===== POINT ADD ===== */
+  .points-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .point-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .point-row-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--violet);
+    width: 28px;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .remove-pt {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid rgba(248,113,113,0.4);
+    background: rgba(248,113,113,0.1);
+    cursor: pointer;
+    color: #f87171;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .remove-pt:hover { background: rgba(248,113,113,0.3); }
+
+  /* ===== TOOLTIP / LEGEND ===== */
+  .legend {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
+
+  /* ===== PROGRESS BAR ===== */
+  .quiz-progress {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .progress-dot {
+    width: 24px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--glass-border);
+    transition: background 0.3s;
+  }
+
+  .progress-dot.done { background: var(--cyan); }
+  .progress-dot.correct { background: #4ade80; }
+  .progress-dot.wrong { background: #f87171; }
+
+  /* ===== NOTIFICATION ===== */
+  .notif {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--cyan);
+    border-radius: 12px;
+    padding: 0.8rem 1.4rem;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.95rem;
+    color: var(--cyan);
+    z-index: 999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .notif.show { transform: translateY(0); opacity: 1; }
+
+  /* ===== SITE HEADER ===== */
+  #site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.4rem;
+    height: 58px;
+    background: rgba(8, 11, 38, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 28px rgba(0,0,0,0.35);
+    gap: 1rem;
+  }
+
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .site-logo-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--indigo), var(--cyan));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 0 12px rgba(0,201,255,0.35);
+    flex-shrink: 0;
+  }
+
+  .site-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .site-logo-en {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .site-logo-th {
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    white-space: nowrap;
+  }
+
+  .site-tagline {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    text-align: center;
+    line-height: 1.4;
+    flex: 1;
+    padding: 0 0.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .site-tagline { display: none; }
+    #site-header { padding: 0 1rem; }
+  }
+
+  .site-home-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-home-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Push body content below fixed header */
+  body { padding-top: 58px; }
+
+  /* Hero needs to fill viewport minus header */
+  #hero { min-height: calc(100vh - 58px); }
+</style>
+</head>
+<body>
+
+<!-- ===== SITE HEADER ===== -->
+<header id="site-header">
+  <div class="site-logo" onclick="goHome()">
+    <div class="site-logo-icon">∑</div>
+    <div class="site-logo-text">
+      <span class="site-logo-en">Math World with Kru Fai</span>
+      <span class="site-logo-th">โลกคณิตกับครูฝ้าย</span>
+    </div>
+  </div>
+  <div class="site-tagline">
+    "เรียนรู้การแปลงทางเรขาคณิตผ่านการลงมือปฏิบัติและเทคโนโลยีดิจิทัล"
+  </div>
+  <button class="site-home-btn" onclick="goHome()">
+    🏠 หน้าแรก
+  </button>
+</header>
+
+<!-- ===== NOTIFICATION ===== -->
+<div class="notif" id="notif"></div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="lab-badge">✦ GEOMETRY TRANSFORMATION LAB ✦</div>
+    <h1 class="hero-title-th">การแปลงทางเรขาคณิต</h1>
+    <p class="hero-title-en">Geometric Transformations — Interactive Learning Room</p>
+    <p class="hero-desc">สำรวจและทดลองการแปลงทางเรขาคณิต 3 ประเภท ผ่านการโต้ตอบกับสื่อแบบ Real-time บนระนาบพิกัด Cartesian</p>
+    <div class="menu-grid">
+      <button class="menu-btn translation" onclick="showSection('translation')">
+        <span class="btn-icon">🟦</span> การเลื่อนขนาน (Translation)
+      </button>
+      <button class="menu-btn reflection" onclick="showSection('reflection')">
+        <span class="btn-icon">🟩</span> การสะท้อน (Reflection)
+      </button>
+      <button class="menu-btn rotation" onclick="showSection('rotation')">
+        <span class="btn-icon">🟧</span> การหมุน (Rotation)
+      </button>
+      <button class="menu-btn advanced" onclick="showSection('advanced')">
+        <span class="btn-icon">🔷</span> ทดลองขั้นสูง
+      </button>
+      <button class="menu-btn quiz-btn" onclick="showSection('quiz')">
+        <span class="btn-icon">📝</span> แบบทดสอบ
+      </button>
+      <button class="menu-btn summary-btn" onclick="showSection('summary')">
+        <span class="btn-icon">📊</span> สรุปความรู้
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRANSLATION ===== -->
+<section id="section-translation" class="section">
+  <div class="section-inner">
+    <button class="back-btn" onclick="goHome()">← กลับหน้าแรก</button>
+    <div class="section-header">
+      <div class="section-tag tag-blue">TRANSLATION</div>
+      <h2 class="section-title">การเลื่อนขนาน</h2>
+      <p class="section-subtitle">การเลื่อนรูปเรขาคณิตจากตำแหน่งหนึ่งไปยังอีกตำแหน่งหนึ่ง โดยที่รูปร่างและขนาดไม่เปลี่ยนแปลง</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📖 ความรู้เบื้องต้น</div>
+          <p style="color:var(--text-dim);font-size:0.9rem;line-height:1.7;margin-bottom:0.8rem;">
+            การเลื่อนขนาน (Translation) คือการเคลื่อนที่ของรูปเรขาคณิต โดยทุกจุดบนรูปเดินทางไปในทิศทางเดียวกันเป็นระยะทางเท่ากัน
+          </p>
+          <div class="formula-box">
+            สูตร: (x, y) → (x + Δx, y + Δy)<br>
+            A(x, y) → A'(x+Δx, y+Δy)<br>
+            เลื่อนขวา: Δx > 0 | เลื่อนซ้าย: Δx < 0<br>
+            เลื่อนขึ้น: Δy > 0 | เลื่อนลง: Δy < 0
+          </div>
+          <p style="color:var(--text-dim);font-size:0.85rem;"><strong style="color:var(--cyan)">ตัวอย่าง:</strong> การเลื่อนเก้าอี้, การเลื่อนลิ้นชัก, การเดินหน้า-หลัง</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🧮 กรอกพิกัดสามเหลี่ยม</div>
+          <div class="coord-row"><span class="coord-label">A</span>
+            <input type="number" id="t-ax" value="1" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="t-ay" value="1" placeholder="y">
+          </div>
+          <div class="coord-row"><span class="coord-label">B</span>
+            <input type="number" id="t-bx" value="4" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="t-by" value="1" placeholder="y">
+          </div>
+          <div class="coord-row"><span class="coord-label">C</span>
+            <input type="number" id="t-cx" value="2" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="t-cy" value="4" placeholder="y">
+          </div>
+          <hr style="border-color:var(--glass-border);margin:0.8rem 0;">
+          <div style="margin-bottom:0.6rem;font-size:0.85rem;color:var(--text-dim);">ค่าการเลื่อน:</div>
+          <div class="coord-row">
+            <span class="coord-label" style="color:var(--sky);">Δx</span>
+            <input type="number" id="t-dx" value="3" placeholder="Δx">
+            <span class="coord-label" style="color:var(--sky);margin-left:10px;">Δy</span>
+            <input type="number" id="t-dy" value="2" placeholder="Δy">
+          </div>
+          <button class="btn-primary btn-blue" style="margin-top:0.5rem" onclick="drawTranslation()">▶ แสดงผล</button>
+          <button class="btn-outline" onclick="animateTranslation()">🎬 Animation</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="canvas-wrap">
+          <canvas class="graph" id="canvas-translation" width="500" height="420"></canvas>
+          <div class="canvas-controls">
+            <button class="zoom-btn" onclick="zoomGraph('translation',1.2)">+</button>
+            <button class="zoom-btn" onclick="zoomGraph('translation',0.8)">−</button>
+            <button class="zoom-btn" onclick="resetZoom('translation')" title="Reset">⊙</button>
+            <div class="legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div>รูปต้นแบบ</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>รูปหลังเลื่อน</div>
+            </div>
+            <div class="coord-info" id="coord-info-t">x: — y: —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REFLECTION ===== -->
+<section id="section-reflection" class="section">
+  <div class="section-inner">
+    <button class="back-btn" onclick="goHome()">← กลับหน้าแรก</button>
+    <div class="section-header">
+      <div class="section-tag tag-green">REFLECTION</div>
+      <h2 class="section-title">การสะท้อน</h2>
+      <p class="section-subtitle">การสร้างภาพสะท้อนของรูปเรขาคณิตผ่านแกนสะท้อน โดยรูปภาพและรูปต้นแบบมีขนาดและรูปร่างเท่ากัน</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📖 ความรู้เบื้องต้น</div>
+          <div class="formula-box">
+            สะท้อนแกน X: (x, y) → (x, -y)<br>
+            สะท้อนแกน Y: (x, y) → (-x, y)<br>
+            สะท้อนเส้น y=x: (x, y) → (y, x)<br>
+            สะท้อนเส้น y=-x: (x, y) → (-y, -x)
+          </div>
+          <p style="color:var(--text-dim);font-size:0.85rem;line-height:1.6;">ระยะห่างของทุกจุดจากแกนสะท้อนจะเท่ากันทั้งด้านหน้าและด้านหลัง เช่น ภาพในกระจก, เงาสะท้อนบนน้ำ</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🧮 กรอกพิกัดสามเหลี่ยม</div>
+          <div class="coord-row"><span class="coord-label">A</span>
+            <input type="number" id="r-ax" value="1" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="r-ay" value="2" placeholder="y">
+          </div>
+          <div class="coord-row"><span class="coord-label">B</span>
+            <input type="number" id="r-bx" value="4" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="r-by" value="1" placeholder="y">
+          </div>
+          <div class="coord-row"><span class="coord-label">C</span>
+            <input type="number" id="r-cx" value="3" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="r-cy" value="4" placeholder="y">
+          </div>
+          <hr style="border-color:var(--glass-border);margin:0.8rem 0;">
+          <div style="font-size:0.85rem;color:var(--text-dim);margin-bottom:0.6rem;">เลือกแกนสะท้อน:</div>
+          <div class="radio-group" id="reflect-axis-group">
+            <label class="radio-opt selected" data-val="x" onclick="selectAxis(this,'reflect-axis-group')">
+              <input type="radio" name="ref-axis" value="x" checked> แกน X
+            </label>
+            <label class="radio-opt" data-val="y" onclick="selectAxis(this,'reflect-axis-group')">
+              <input type="radio" name="ref-axis" value="y"> แกน Y
+            </label>
+            <label class="radio-opt" data-val="yx" onclick="selectAxis(this,'reflect-axis-group')">
+              <input type="radio" name="ref-axis" value="yx"> เส้น y=x
+            </label>
+          </div>
+          <button class="btn-primary btn-green" style="margin-top:0.5rem" onclick="drawReflection()">▶ แสดงผล</button>
+          <button class="btn-outline" onclick="animateReflection()">🎬 Animation</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="canvas-wrap">
+          <canvas class="graph" id="canvas-reflection" width="500" height="420"></canvas>
+          <div class="canvas-controls">
+            <button class="zoom-btn" onclick="zoomGraph('reflection',1.2)">+</button>
+            <button class="zoom-btn" onclick="zoomGraph('reflection',0.8)">−</button>
+            <button class="zoom-btn" onclick="resetZoom('reflection')" title="Reset">⊙</button>
+            <div class="legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div>รูปต้นแบบ</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>รูปหลังสะท้อน</div>
+            </div>
+            <div class="coord-info" id="coord-info-r">x: — y: —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROTATION ===== -->
+<section id="section-rotation" class="section">
+  <div class="section-inner">
+    <button class="back-btn" onclick="goHome()">← กลับหน้าแรก</button>
+    <div class="section-header">
+      <div class="section-tag tag-orange">ROTATION</div>
+      <h2 class="section-title">การหมุน</h2>
+      <p class="section-subtitle">การหมุนรูปเรขาคณิตรอบจุดศูนย์กลางด้วยมุมที่กำหนด โดยระยะจากจุดศูนย์กลางของทุกจุดคงที่</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📖 ความรู้เบื้องต้น</div>
+          <div class="formula-box">
+            หมุน 90° CCW: (x,y) → (-y, x)<br>
+            หมุน 180°: (x,y) → (-x, -y)<br>
+            หมุน 270° CCW: (x,y) → (y, -x)<br>
+            หมุน θ°: x'=xcosθ−ysinθ, y'=xsinθ+ycosθ
+          </div>
+          <p style="color:var(--text-dim);font-size:0.85rem;line-height:1.6;">CCW = ทวนเข็มนาฬิกา (Counter-Clockwise) | CW = ตามเข็มนาฬิกา (Clockwise)</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🧮 กรอกพิกัดสามเหลี่ยม</div>
+          <div class="coord-row"><span class="coord-label">A</span>
+            <input type="number" id="ro-ax" value="1" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="ro-ay" value="1" placeholder="y">
+          </div>
+          <div class="coord-row"><span class="coord-label">B</span>
+            <input type="number" id="ro-bx" value="4" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="ro-by" value="1" placeholder="y">
+          </div>
+          <div class="coord-row"><span class="coord-label">C</span>
+            <input type="number" id="ro-cx" value="2" placeholder="x"> <span style="color:var(--text-dim);margin:0 4px;">,</span>
+            <input type="number" id="ro-cy" value="4" placeholder="y">
+          </div>
+          <hr style="border-color:var(--glass-border);margin:0.8rem 0;">
+          <div style="font-size:0.85rem;color:var(--text-dim);margin-bottom:0.6rem;">มุมหมุน:</div>
+          <div class="radio-group" id="rotation-angle-group">
+            <label class="radio-opt selected" data-val="90" onclick="selectAxis(this,'rotation-angle-group')">
+              <input type="radio" name="rot-angle" value="90" checked> 90° CCW
+            </label>
+            <label class="radio-opt" data-val="180" onclick="selectAxis(this,'rotation-angle-group')">
+              <input type="radio" name="rot-angle" value="180"> 180°
+            </label>
+            <label class="radio-opt" data-val="270" onclick="selectAxis(this,'rotation-angle-group')">
+              <input type="radio" name="rot-angle" value="270"> 270° CCW
+            </label>
+          </div>
+          <button class="btn-primary btn-orange" style="margin-top:0.5rem" onclick="drawRotation()">▶ แสดงผล</button>
+          <button class="btn-outline" onclick="animateRotation()">🎬 Animation</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="canvas-wrap">
+          <canvas class="graph" id="canvas-rotation" width="500" height="420"></canvas>
+          <div class="canvas-controls">
+            <button class="zoom-btn" onclick="zoomGraph('rotation',1.2)">+</button>
+            <button class="zoom-btn" onclick="zoomGraph('rotation',0.8)">−</button>
+            <button class="zoom-btn" onclick="resetZoom('rotation')" title="Reset">⊙</button>
+            <div class="legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div>รูปต้นแบบ</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#fb923c"></div>รูปหลังหมุน</div>
+            </div>
+            <div class="coord-info" id="coord-info-ro">x: — y: —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADVANCED ===== -->
+<section id="section-advanced" class="section">
+  <div class="section-inner">
+    <button class="back-btn" onclick="goHome()">← กลับหน้าแรก</button>
+    <div class="section-header">
+      <div class="section-tag tag-violet">ADVANCED LAB</div>
+      <h2 class="section-title">สร้างรูปหลายเหลี่ยมของคุณเอง</h2>
+      <p class="section-subtitle">เพิ่มจุดได้ไม่จำกัด เลือกการแปลงที่ต้องการ และดูผลลัพธ์แบบ Real-time</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📍 จุดพิกัด</div>
+          <div class="points-list" id="adv-points-list"></div>
+          <button class="btn-primary btn-violet" onclick="addAdvPoint()" style="font-size:0.9rem;padding:0.55rem 1.2rem;">+ เพิ่มจุด</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔧 เลือกการแปลง</div>
+          <div class="radio-group" id="adv-transform-group">
+            <label class="radio-opt selected" data-val="translation" onclick="selectAxis(this,'adv-transform-group')">
+              <input type="radio" name="adv-t" value="translation" checked> เลื่อนขนาน
+            </label>
+            <label class="radio-opt" data-val="reflection" onclick="selectAxis(this,'adv-transform-group')">
+              <input type="radio" name="adv-t" value="reflection"> สะท้อน
+            </label>
+            <label class="radio-opt" data-val="rotation" onclick="selectAxis(this,'adv-transform-group')">
+              <input type="radio" name="adv-t" value="rotation"> หมุน
+            </label>
+          </div>
+
+          <div id="adv-opts-translation">
+            <div class="coord-row" style="margin-top:0.8rem;">
+              <span class="coord-label" style="color:var(--sky);">Δx</span>
+              <input type="number" id="adv-dx" value="3">
+              <span class="coord-label" style="color:var(--sky);margin-left:10px;">Δy</span>
+              <input type="number" id="adv-dy" value="2">
+            </div>
+          </div>
+
+          <div id="adv-opts-reflection" style="display:none;">
+            <div class="radio-group" id="adv-reflect-group" style="margin-top:0.8rem;">
+              <label class="radio-opt selected" data-val="x" onclick="selectAxis(this,'adv-reflect-group')">แกน X</label>
+              <label class="radio-opt" data-val="y" onclick="selectAxis(this,'adv-reflect-group')">แกน Y</label>
+              <label class="radio-opt" data-val="yx" onclick="selectAxis(this,'adv-reflect-group')">y=x</label>
+            </div>
+          </div>
+
+          <div id="adv-opts-rotation" style="display:none;">
+            <div class="radio-group" id="adv-rot-group" style="margin-top:0.8rem;">
+              <label class="radio-opt selected" data-val="90" onclick="selectAxis(this,'adv-rot-group')">90° CCW</label>
+              <label class="radio-opt" data-val="180" onclick="selectAxis(this,'adv-rot-group')">180°</label>
+              <label class="radio-opt" data-val="270" onclick="selectAxis(this,'adv-rot-group')">270° CCW</label>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-violet" style="margin-top:1rem" onclick="drawAdvanced()">▶ แสดงผล</button>
+        </div>
+
+        <div class="card" id="adv-result-card" style="display:none;">
+          <div class="card-title">📋 พิกัดหลังการแปลง</div>
+          <div id="adv-result-text" style="font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--mint);line-height:2;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="canvas-wrap">
+          <canvas class="graph" id="canvas-advanced" width="500" height="420"></canvas>
+          <div class="canvas-controls">
+            <button class="zoom-btn" onclick="zoomGraph('advanced',1.2)">+</button>
+            <button class="zoom-btn" onclick="zoomGraph('advanced',0.8)">−</button>
+            <button class="zoom-btn" onclick="resetZoom('advanced')">⊙</button>
+            <div class="legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>รูปต้นแบบ</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#f0abfc"></div>รูปหลังแปลง</div>
+            </div>
+            <div class="coord-info" id="coord-info-adv">x: — y: —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="section-quiz" class="section">
+  <div class="section-inner" style="max-width:700px;">
+    <button class="back-btn" onclick="goHome()">← กลับหน้าแรก</button>
+    <div class="section-header">
+      <div class="section-tag tag-mint">QUIZ</div>
+      <h2 class="section-title">แบบทดสอบท้ายบท</h2>
+      <p class="section-subtitle">จำนวน 10 ข้อ — คลิกคำตอบที่ถูกต้อง ระบบจะตรวจให้อัตโนมัติ</p>
+    </div>
+
+    <div id="quiz-container">
+      <div id="quiz-progress-bar" class="quiz-progress"></div>
+      <div id="quiz-questions-wrap"></div>
+      <div id="quiz-nav" style="display:flex;gap:0.8rem;margin-top:1rem;align-items:center;flex-wrap:wrap;">
+        <button class="btn-primary btn-blue" id="quiz-submit-btn" onclick="submitQuiz()" style="display:none;">✓ ส่งคำตอบ</button>
+      </div>
+    </div>
+
+    <div id="quiz-score-wrap" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- ===== SUMMARY ===== -->
+<section id="section-summary" class="section">
+  <div class="section-inner">
+    <button class="back-btn" onclick="goHome()">← กลับหน้าแรก</button>
+    <div class="section-header">
+      <div class="section-tag tag-pink">SUMMARY</div>
+      <h2 class="section-title">สรุปความรู้การแปลงทางเรขาคณิต</h2>
+      <p class="section-subtitle">ภาพรวมสูตรและหลักการทั้ง 3 ประเภทในหน้าเดียว</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card t-blue">
+        <div class="info-icon">🟦</div>
+        <div class="info-title" style="color:var(--translation)">การเลื่อนขนาน (Translation)</div>
+        <div class="formula-box" style="font-size:0.78rem;margin:0.8rem 0;">
+          (x, y) → (x+Δx, y+Δy)
+        </div>
+        <div class="info-item"><span class="dot" style="background:var(--translation)"></span><span>รูปร่างและขนาดไม่เปลี่ยนแปลง</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--translation)"></span><span>ทุกจุดเคลื่อนที่ในทิศทางและระยะทางเดียวกัน</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--translation)"></span><span>Δx > 0 เลื่อนขวา | Δx < 0 เลื่อนซ้าย</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--translation)"></span><span>Δy > 0 เลื่อนขึ้น | Δy < 0 เลื่อนลง</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--translation)"></span><span>ตัวอย่าง: เลื่อนเก้าอี้, เดินตรง, เลื่อนกล่อง</span></div>
+      </div>
+
+      <div class="info-card t-green">
+        <div class="info-icon">🟩</div>
+        <div class="info-title" style="color:var(--reflection)">การสะท้อน (Reflection)</div>
+        <div class="formula-box" style="font-size:0.78rem;margin:0.8rem 0;">
+          แกน X: (x,y)→(x,-y)<br>
+          แกน Y: (x,y)→(-x,y)<br>
+          y=x: (x,y)→(y,x)
+        </div>
+        <div class="info-item"><span class="dot" style="background:var(--reflection)"></span><span>ภาพสะท้อนมีขนาดเท่าต้นแบบ แต่พลิกด้าน</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--reflection)"></span><span>ระยะจากแกนสะท้อนของทุกจุดเท่ากัน</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--reflection)"></span><span>ต้นแบบและภาพสะท้อนเป็น Congruent</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--reflection)"></span><span>ตัวอย่าง: ภาพในกระจก, เงาสะท้อนน้ำ</span></div>
+      </div>
+
+      <div class="info-card t-orange">
+        <div class="info-icon">🟧</div>
+        <div class="info-title" style="color:var(--rotation)">การหมุน (Rotation)</div>
+        <div class="formula-box" style="font-size:0.78rem;margin:0.8rem 0;">
+          90° CCW: (x,y)→(-y,x)<br>
+          180°: (x,y)→(-x,-y)<br>
+          270° CCW: (x,y)→(y,-x)
+        </div>
+        <div class="info-item"><span class="dot" style="background:var(--rotation)"></span><span>รูปร่างและขนาดไม่เปลี่ยน แต่ทิศทางเปลี่ยน</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--rotation)"></span><span>ระยะจากจุดศูนย์กลางของทุกจุดคงที่</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--rotation)"></span><span>CCW = ทวนเข็มนาฬิกา | CW = ตามเข็มนาฬิกา</span></div>
+        <div class="info-item"><span class="dot" style="background:var(--rotation)"></span><span>ตัวอย่าง: พัดลม, นาฬิกา, วงล้อรถ</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.4rem;">
+      <div class="card-title">🔑 สมบัติร่วมของการแปลงทางเรขาคณิตทั้ง 3 ประเภท</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:0.5rem;">
+        <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:1rem;text-align:center;">
+          <div style="font-size:1.6rem;margin-bottom:0.5rem;">📐</div>
+          <div style="font-family:'Kanit',sans-serif;font-weight:600;margin-bottom:0.4rem;">Isometry</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);">รักษาระยะทางและมุม ขนาดรูปไม่เปลี่ยน</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:1rem;text-align:center;">
+          <div style="font-size:1.6rem;margin-bottom:0.5rem;">🔗</div>
+          <div style="font-family:'Kanit',sans-serif;font-weight:600;margin-bottom:0.4rem;">Congruence</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);">ต้นแบบและภาพที่ได้ Congruent กันเสมอ</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:1rem;text-align:center;">
+          <div style="font-size:1.6rem;margin-bottom:0.5rem;">♾️</div>
+          <div style="font-family:'Kanit',sans-serif;font-weight:600;margin-bottom:0.4rem;">Reversible</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);">การแปลงทุกชนิดสามารถย้อนกลับได้</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-icons">∑ ∫ π √ ∞ △</div>
+  <div class="dev-name">นางสาวฉัตรพิรุณ กาศเกษม</div>
+  <div style="margin:0.3rem 0;font-size:0.85rem;">ครู กลุ่มสาระการเรียนรู้คณิตศาสตร์</div>
+  <div class="dev-school">โรงเรียนลองวิทยา · อำเภอลอง จังหวัดแพร่</div>
+  <div style="margin-top:0.8rem;font-size:0.78rem;opacity:0.5;">Geometry Transformation Lab © 2568 | สร้างเพื่อการศึกษา</div>
+</footer>
+
+<script>
+/* ===================================================
+   GLOBAL STATE
+=================================================== */
+const graphState = {
+  translation: { scale: 40, offsetX: 0, offsetY: 0 },
+  reflection:  { scale: 40, offsetX: 0, offsetY: 0 },
+  rotation:    { scale: 40, offsetX: 0, offsetY: 0 },
+  advanced:    { scale: 40, offsetX: 0, offsetY: 0 }
+};
+
+let advPoints = [];
+let animFrame = null;
+
+/* ===================================================
+   NAVIGATION
+=================================================== */
+function showSection(name) {
+  document.getElementById('hero').style.display = 'none';
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('section-' + name);
+  if (sec) {
+    sec.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  if (name === 'translation') { setTimeout(drawTranslation, 100); }
+  if (name === 'reflection')  { setTimeout(drawReflection, 100); }
+  if (name === 'rotation')    { setTimeout(drawRotation, 100); }
+  if (name === 'advanced')    { initAdv(); setTimeout(drawAdvGrid, 100); }
+  if (name === 'quiz')        { initQuiz(); }
+}
+
+function goHome() {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('hero').style.display = '';
+  window.scrollTo(0, 0);
+}
+
+/* ===================================================
+   HERO CANVAS ANIMATION
+=================================================== */
+(function heroAnim() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let shapes = [];
+  let W, H;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Create floating shapes
+  const colors = ['rgba(56,189,248,', 'rgba(108,67,232,', 'rgba(0,245,212,', 'rgba(251,146,60,'];
+  for (let i = 0; i < 18; i++) {
+    shapes.push({
+      x: Math.random() * 1200,
+      y: Math.random() * 800,
+      size: 20 + Math.random() * 60,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      type: Math.floor(Math.random() * 3),
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: 0.04 + Math.random() * 0.12,
+      rot: Math.random() * Math.PI * 2,
+      drot: (Math.random() - 0.5) * 0.008
+    });
+  }
+
+  function drawGrid() {
+    ctx.strokeStyle = 'rgba(56,189,248,0.06)';
+    ctx.lineWidth = 1;
+    const step = 50;
+    for (let x = 0; x < W; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+  }
+
+  function drawShape(s) {
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    ctx.rotate(s.rot);
+    ctx.strokeStyle = s.color + s.alpha + ')';
+    ctx.fillStyle = s.color + (s.alpha * 0.3) + ')';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    if (s.type === 0) { // triangle
+      ctx.moveTo(0, -s.size); ctx.lineTo(s.size * 0.87, s.size * 0.5); ctx.lineTo(-s.size * 0.87, s.size * 0.5); ctx.closePath();
+    } else if (s.type === 1) { // square
+      ctx.rect(-s.size/2, -s.size/2, s.size, s.size);
+    } else { // circle
+      ctx.arc(0, 0, s.size/2, 0, Math.PI*2);
+    }
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    // Gradient background
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#0a0e2e');
+    g.addColorStop(0.5, '#0d1545');
+    g.addColorStop(1, '#0a0e2e');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    drawGrid();
+    shapes.forEach(s => {
+      s.x += s.vx; s.y += s.vy; s.rot += s.drot;
+      if (s.x < -100) s.x = W + 100;
+      if (s.x > W + 100) s.x = -100;
+      if (s.y < -100) s.y = H + 100;
+      if (s.y > H + 100) s.y = -100;
+      drawShape(s);
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ===================================================
+   CANVAS GRAPH UTILITIES
+=================================================== */
+function getCanvas(id) { return document.getElementById('canvas-' + id); }
+function getCtx(id) { return getCanvas(id).getContext('2d'); }
+
+function toCanvas(id, gx, gy) {
+  const canvas = getCanvas(id);
+  const s = graphState[id];
+  const cx = canvas.width / 2 + s.offsetX;
+  const cy = canvas.height / 2 + s.offsetY;
+  return { x: cx + gx * s.scale, y: cy - gy * s.scale };
+}
+
+function drawGrid(id) {
+  const canvas = getCanvas(id);
+  const ctx = getCtx(id);
+  const s = graphState[id];
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2 + s.offsetX, cy = H/2 + s.offsetY;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 1;
+  for (let gx = -10; gx <= 10; gx++) {
+    const px = cx + gx * s.scale;
+    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+  }
+  for (let gy = -10; gy <= 10; gy++) {
+    const py = cy - gy * s.scale;
+    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+
+  // Arrow heads
+  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.beginPath(); ctx.moveTo(W-2, cy); ctx.lineTo(W-10, cy-5); ctx.lineTo(W-10, cy+5); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx, 2); ctx.lineTo(cx-5, 10); ctx.lineTo(cx+5, 10); ctx.fill();
+
+  // Tick labels
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.font = '10px Space Mono, monospace';
+  ctx.textAlign = 'center';
+  for (let gx = -9; gx <= 9; gx++) {
+    if (gx === 0) continue;
+    const px = cx + gx * s.scale;
+    if (px > 10 && px < W - 10) ctx.fillText(gx, px, cy + 14);
+  }
+  ctx.textAlign = 'right';
+  for (let gy = -8; gy <= 8; gy++) {
+    if (gy === 0) continue;
+    const py = cy - gy * s.scale;
+    if (py > 10 && py < H - 10) ctx.fillText(gy, cx - 6, py + 4);
+  }
+
+  // Labels
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = '11px Space Mono, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('x', W - 18, cy - 8);
+  ctx.textAlign = 'center';
+  ctx.fillText('y', cx + 10, 14);
+  ctx.fillText('O', cx + 8, cy + 14);
+}
+
+function drawTriangle(id, pts, color, label, alpha=1) {
+  const ctx = getCtx(id);
+  const p = pts.map(p => toCanvas(id, p[0], p[1]));
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color.replace(')', ',0.15)').replace('rgb','rgba');
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(p[0].x, p[0].y);
+  p.slice(1).forEach(pt => ctx.lineTo(pt.x, pt.y));
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Vertices
+  ctx.fillStyle = color;
+  ctx.font = 'bold 12px Space Mono, monospace';
+  p.forEach((pt, i) => {
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 4, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.fillText(label[i] + '(' + pts[i][0] + ',' + pts[i][1] + ')', pt.x + 7, pt.y - 7);
+    ctx.fillStyle = color;
+  });
+  ctx.globalAlpha = 1;
+}
+
+function drawPolygon(id, pts, color, label, alpha=1) {
+  if (pts.length < 2) return;
+  const ctx = getCtx(id);
+  const p = pts.map(p => toCanvas(id, p[0], p[1]));
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color.replace(')', ',0.15)').replace('rgb','rgba');
+  if (!color.includes('rgba')) {
+    ctx.fillStyle = color + '26';
+  }
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(p[0].x, p[0].y);
+  p.slice(1).forEach(pt => ctx.lineTo(pt.x, pt.y));
+  if (pts.length >= 3) ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = color;
+  ctx.font = 'bold 11px Space Mono, monospace';
+  p.forEach((pt, i) => {
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.fillText(label + (i+1) + '(' + pts[i][0] + ',' + pts[i][1] + ')', pt.x + 7, pt.y - 7);
+    ctx.fillStyle = color;
+  });
+  ctx.globalAlpha = 1;
+}
+
+function zoomGraph(id, factor) {
+  graphState[id].scale = Math.max(15, Math.min(120, graphState[id].scale * factor));
+  if (id === 'translation') drawTranslation();
+  if (id === 'reflection') drawReflection();
+  if (id === 'rotation') drawRotation();
+  if (id === 'advanced') drawAdvanced();
+}
+
+function resetZoom(id) {
+  graphState[id].scale = 40;
+  graphState[id].offsetX = 0;
+  graphState[id].offsetY = 0;
+  if (id === 'translation') drawTranslation();
+  if (id === 'reflection') drawReflection();
+  if (id === 'rotation') drawRotation();
+  if (id === 'advanced') drawAdvanced();
+}
+
+// Resize canvas to fit container
+function resizeCanvas(id) {
+  const canvas = getCanvas(id);
+  if (!canvas) return;
+  const wrap = canvas.parentElement;
+  canvas.width = wrap.clientWidth;
+  canvas.height = Math.min(420, wrap.clientWidth * 0.85);
+}
+
+['translation','reflection','rotation','advanced'].forEach(id => {
+  const canvas = getCanvas(id);
+  if (!canvas) return;
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const s = graphState[id];
+    const cx = canvas.width/2 + s.offsetX;
+    const cy = canvas.height/2 + s.offsetY;
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const gx = ((mx - cx) / s.scale).toFixed(2);
+    const gy = ((cy - my) / s.scale).toFixed(2);
+    const el = document.getElementById('coord-info-' + id.charAt(0) + (id === 'advanced' ? 'dv' : ''));
+    if (el) el.textContent = 'x: ' + gx + '  y: ' + gy;
+  });
+});
+
+/* ===================================================
+   TRANSLATION
+=================================================== */
+let translationData = null;
+
+function getTranslationInputs() {
+  return {
+    ax: +document.getElementById('t-ax').value, ay: +document.getElementById('t-ay').value,
+    bx: +document.getElementById('t-bx').value, by: +document.getElementById('t-by').value,
+    cx: +document.getElementById('t-cx').value, cy: +document.getElementById('t-cy').value,
+    dx: +document.getElementById('t-dx').value, dy: +document.getElementById('t-dy').value
+  };
+}
+
+function drawTranslation(animated, progress) {
+  resizeCanvas('translation');
+  drawGrid('translation');
+  const d = getTranslationInputs();
+  const orig = [[d.ax, d.ay], [d.bx, d.by], [d.cx, d.cy]];
+  const moved = [[d.ax+d.dx, d.ay+d.dy], [d.bx+d.dx, d.by+d.dy], [d.cx+d.dx, d.cy+d.dy]];
+  translationData = { orig, moved };
+
+  drawTriangle('translation', orig, '#38bdf8', ['A','B','C']);
+
+  if (animated !== undefined) {
+    const p = progress;
+    const interp = orig.map((pt, i) => [
+      pt[0] + (moved[i][0] - pt[0]) * p,
+      pt[1] + (moved[i][1] - pt[1]) * p
+    ]);
+    // Draw dashed arrows
+    const ctx = getCtx('translation');
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = 'rgba(248,113,113,0.4)';
+    ctx.lineWidth = 1.5;
+    orig.forEach((pt, i) => {
+      const from = toCanvas('translation', pt[0], pt[1]);
+      const to = toCanvas('translation', interp[i][0], interp[i][1]);
+      ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    drawTriangle('translation', interp, '#f87171', ["A'","B'","C'"], p);
+  } else {
+    drawTriangle('translation', moved, '#f87171', ["A'","B'","C'"]);
+    // Arrow hints
+    const ctx = getCtx('translation');
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(248,113,113,0.3)';
+    ctx.lineWidth = 1;
+    orig.forEach((pt, i) => {
+      const from = toCanvas('translation', pt[0], pt[1]);
+      const to   = toCanvas('translation', moved[i][0], moved[i][1]);
+      ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+}
+
+function animateTranslation() {
+  let p = 0;
+  function step() {
+    p += 0.02;
+    if (p >= 1) { drawTranslation(); showNotif('Animation เสร็จสิ้น ✓'); return; }
+    drawTranslation(true, p);
+    animFrame = requestAnimationFrame(step);
+  }
+  if (animFrame) cancelAnimationFrame(animFrame);
+  step();
+}
+
+/* ===================================================
+   REFLECTION
+=================================================== */
+function getReflectionInputs() {
+  return {
+    ax: +document.getElementById('r-ax').value, ay: +document.getElementById('r-ay').value,
+    bx: +document.getElementById('r-bx').value, by: +document.getElementById('r-by').value,
+    cx: +document.getElementById('r-cx').value, cy: +document.getElementById('r-cy').value,
+    axis: document.querySelector('[name="ref-axis"]:checked')?.value || 'x'
+  };
+}
+
+function reflectPoint(x, y, axis) {
+  if (axis === 'x') return [x, -y];
+  if (axis === 'y') return [-x, y];
+  if (axis === 'yx') return [y, x];
+  return [x, y];
+}
+
+function drawReflection(animated, progress) {
+  resizeCanvas('reflection');
+  drawGrid('reflection');
+  const d = getReflectionInputs();
+  const orig = [[d.ax, d.ay], [d.bx, d.by], [d.cx, d.cy]];
+  const refl = orig.map(p => reflectPoint(p[0], p[1], d.axis));
+
+  // Draw axis line
+  const ctx = getCtx('reflection');
+  ctx.setLineDash([8, 6]);
+  ctx.lineWidth = 2;
+  if (d.axis === 'x') {
+    ctx.strokeStyle = 'rgba(251,191,36,0.5)';
+    const l = toCanvas('reflection', -10, 0), r = toCanvas('reflection', 10, 0);
+    ctx.beginPath(); ctx.moveTo(l.x, l.y); ctx.lineTo(r.x, r.y); ctx.stroke();
+    ctx.fillStyle = 'rgba(251,191,36,0.8)'; ctx.font = '11px Space Mono,monospace';
+    const lbl = toCanvas('reflection', 9.5, 0.4);
+    ctx.fillText('แกน X', lbl.x, lbl.y);
+  } else if (d.axis === 'y') {
+    ctx.strokeStyle = 'rgba(251,191,36,0.5)';
+    const t = toCanvas('reflection', 0, 9), b = toCanvas('reflection', 0, -9);
+    ctx.beginPath(); ctx.moveTo(t.x, t.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.fillStyle = 'rgba(251,191,36,0.8)'; ctx.font = '11px Space Mono,monospace';
+    const lbl = toCanvas('reflection', 0.3, 8.5);
+    ctx.fillText('แกน Y', lbl.x, lbl.y);
+  } else {
+    ctx.strokeStyle = 'rgba(251,191,36,0.5)';
+    const a = toCanvas('reflection', -9, -9), b2 = toCanvas('reflection', 9, 9);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b2.x, b2.y); ctx.stroke();
+    ctx.fillStyle = 'rgba(251,191,36,0.8)'; ctx.font = '11px Space Mono,monospace';
+    const lbl = toCanvas('reflection', 8, 8.8);
+    ctx.fillText('y = x', lbl.x, lbl.y);
+  }
+  ctx.setLineDash([]);
+
+  drawTriangle('reflection', orig, '#38bdf8', ['A','B','C']);
+
+  if (animated !== undefined) {
+    const p = progress;
+    const interp = orig.map((pt, i) => [
+      pt[0] + (refl[i][0] - pt[0]) * p,
+      pt[1] + (refl[i][1] - pt[1]) * p
+    ]);
+    drawTriangle('reflection', interp, '#4ade80', ["A'","B'","C'"], p);
+  } else {
+    drawTriangle('reflection', refl, '#4ade80', ["A'","B'","C'"]);
+  }
+}
+
+function animateReflection() {
+  let p = 0;
+  function step() {
+    p += 0.025;
+    if (p >= 1) { drawReflection(); showNotif('Animation เสร็จสิ้น ✓'); return; }
+    drawReflection(true, p);
+    animFrame = requestAnimationFrame(step);
+  }
+  if (animFrame) cancelAnimationFrame(animFrame);
+  step();
+}
+
+/* ===================================================
+   ROTATION
+=================================================== */
+function getRotationInputs() {
+  return {
+    ax: +document.getElementById('ro-ax').value, ay: +document.getElementById('ro-ay').value,
+    bx: +document.getElementById('ro-bx').value, by: +document.getElementById('ro-by').value,
+    cx: +document.getElementById('ro-cx').value, cy: +document.getElementById('ro-cy').value,
+    angle: +document.querySelector('[name="rot-angle"]:checked')?.value || 90
+  };
+}
+
+function rotatePoint(x, y, deg) {
+  const r = deg * Math.PI / 180;
+  return [
+    Math.round((x * Math.cos(r) - y * Math.sin(r)) * 1000) / 1000,
+    Math.round((x * Math.sin(r) + y * Math.cos(r)) * 1000) / 1000
+  ];
+}
+
+function drawRotation(animated, progress) {
+  resizeCanvas('rotation');
+  drawGrid('rotation');
+  const d = getRotationInputs();
+  const orig = [[d.ax, d.ay], [d.bx, d.by], [d.cx, d.cy]];
+  const rot = orig.map(p => rotatePoint(p[0], p[1], d.angle));
+
+  // Center dot
+  const ctx = getCtx('rotation');
+  const c = toCanvas('rotation', 0, 0);
+  ctx.beginPath(); ctx.arc(c.x, c.y, 6, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(251,146,60,0.6)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(251,146,60,0.9)'; ctx.lineWidth = 2; ctx.stroke();
+
+  drawTriangle('rotation', orig, '#38bdf8', ['A','B','C']);
+
+  if (animated !== undefined) {
+    const p = progress;
+    const angNow = d.angle * p;
+    const interp = orig.map(pt => rotatePoint(pt[0], pt[1], angNow));
+    drawTriangle('rotation', interp, '#fb923c', ["A'","B'","C'"], p);
+  } else {
+    drawTriangle('rotation', rot, '#fb923c', ["A'","B'","C'"]);
+  }
+}
+
+function animateRotation() {
+  let p = 0;
+  function step() {
+    p += 0.015;
+    if (p >= 1) { drawRotation(); showNotif('Animation เสร็จสิ้น ✓'); return; }
+    drawRotation(true, p);
+    animFrame = requestAnimationFrame(step);
+  }
+  if (animFrame) cancelAnimationFrame(animFrame);
+  step();
+}
+
+/* ===================================================
+   ADVANCED
+=================================================== */
+let advPointCount = 3;
+
+function initAdv() {
+  if (advPoints.length === 0) {
+    advPoints = [{x:1,y:1},{x:4,y:1},{x:2,y:4}];
+  }
+  renderAdvPoints();
+}
+
+function renderAdvPoints() {
+  const list = document.getElementById('adv-points-list');
+  list.innerHTML = '';
+  const labels = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  advPoints.forEach((pt, i) => {
+    const row = document.createElement('div');
+    row.className = 'point-row';
+    row.innerHTML = `<span class="point-row-label">${labels[i]}</span>
+      <input type="number" value="${pt.x}" oninput="advPoints[${i}].x=+this.value" style="width:70px">
+      <span style="color:var(--text-dim);margin:0 4px;">,</span>
+      <input type="number" value="${pt.y}" oninput="advPoints[${i}].y=+this.value" style="width:70px">
+      ${advPoints.length > 3 ? `<button class="remove-pt" onclick="removeAdvPoint(${i})">×</button>` : ''}`;
+    list.appendChild(row);
+  });
+  // Show/hide transform options
+  const tv = document.querySelector('[name="adv-t"]:checked')?.value || 'translation';
+  updateAdvTransformUI(tv);
+}
+
+function addAdvPoint() {
+  if (advPoints.length >= 26) { showNotif('จำกัดที่ 26 จุด'); return; }
+  advPoints.push({x:0, y:0});
+  renderAdvPoints();
+}
+
+function removeAdvPoint(i) {
+  advPoints.splice(i, 1);
+  renderAdvPoints();
+}
+
+function updateAdvTransformUI(tv) {
+  ['translation','reflection','rotation'].forEach(t => {
+    const el = document.getElementById('adv-opts-' + t);
+    if (el) el.style.display = t === tv ? 'block' : 'none';
+  });
+}
+
+// Wire up the adv transform group
+document.getElementById('adv-transform-group').addEventListener('click', (e) => {
+  const opt = e.target.closest('.radio-opt');
+  if (opt) updateAdvTransformUI(opt.dataset.val);
+});
+
+function drawAdvGrid() {
+  resizeCanvas('advanced');
+  drawGrid('advanced');
+}
+
+function drawAdvanced() {
+  resizeCanvas('advanced');
+  drawGrid('advanced');
+  const pts = advPoints.map(p => [p.x, p.y]);
+  if (pts.length < 1) return;
+
+  const tv = document.querySelector('[name="adv-t"]:checked')?.value || 'translation';
+  let transformed = [];
+
+  if (tv === 'translation') {
+    const dx = +document.getElementById('adv-dx').value;
+    const dy = +document.getElementById('adv-dy').value;
+    transformed = pts.map(p => [p[0]+dx, p[1]+dy]);
+  } else if (tv === 'reflection') {
+    const axis = document.querySelector('[name="adv-t"]')?.value;
+    const axVal = document.querySelector('#adv-reflect-group .selected')?.dataset.val || 'x';
+    transformed = pts.map(p => reflectPoint(p[0], p[1], axVal));
+  } else if (tv === 'rotation') {
+    const deg = +document.querySelector('#adv-rot-group .selected')?.dataset.val || 90;
+    transformed = pts.map(p => rotatePoint(p[0], p[1], deg));
+  }
+
+  drawPolygon('advanced', pts, '#a78bfa', 'P');
+  drawPolygon('advanced', transformed, '#f0abfc', "P'");
+
+  // Show result
+  const labels = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let txt = '';
+  transformed.forEach((p, i) => {
+    const rx = Math.round(p[0]*100)/100;
+    const ry = Math.round(p[1]*100)/100;
+    txt += `${labels[i]}'(${rx}, ${ry})\n`;
+  });
+  document.getElementById('adv-result-text').textContent = txt;
+  document.getElementById('adv-result-card').style.display = 'block';
+  showNotif('คำนวณเสร็จแล้ว ✓');
+}
+
+/* ===================================================
+   RADIO HELPER
+=================================================== */
+function selectAxis(el, groupId) {
+  document.querySelectorAll('#' + groupId + ' .radio-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const inp = el.querySelector('input');
+  if (inp) inp.checked = true;
+}
+
+/* ===================================================
+   QUIZ
+=================================================== */
+const QUESTIONS = [
+  { q: 'จุด A(2, 3) เลื่อนขนานไปทางขวา 4 หน่วยและขึ้น 1 หน่วย จะได้พิกัดใด?', opts: ['(6, 4)', '(6, 2)', '(-2, 4)', '(2, 7)'], ans: 0 },
+  { q: 'จุด B(-3, 5) สะท้อนผ่านแกน X จะได้พิกัดใด?', opts: ['(3, 5)', '(-3, -5)', '(3, -5)', '(-3, 5)'], ans: 1 },
+  { q: 'จุด C(4, -2) สะท้อนผ่านแกน Y จะได้พิกัดใด?', opts: ['(4, 2)', '(-4, 2)', '(-4, -2)', '(4, -2)'], ans: 2 },
+  { q: 'จุด D(3, 1) หมุนรอบจุดกำเนิด 90° ทวนเข็มนาฬิกา จะได้พิกัดใด?', opts: ['(1, 3)', '(-1, 3)', '(-3, 1)', '(1, -3)'], ans: 1 },
+  { q: 'จุด E(2, 5) สะท้อนผ่านเส้น y = x จะได้พิกัดใด?', opts: ['(5, 2)', '(2, -5)', '(-2, 5)', '(-5, -2)'], ans: 0 },
+  { q: 'จุด F(-4, 3) เลื่อนขนาน Δx = 2, Δy = -5 จะได้พิกัดใด?', opts: ['(-2, -2)', '(-6, 8)', '(2, -2)', '(-2, 8)'], ans: 0 },
+  { q: 'จุด G(1, 4) หมุนรอบจุดกำเนิด 180° จะได้พิกัดใด?', opts: ['(4, 1)', '(-1, 4)', '(-4, -1)', '(-1, -4)'], ans: 3 },
+  { q: 'การแปลงใดที่ทำให้จุด A(a, b) กลายเป็น (-b, a)?', opts: ['สะท้อนแกน X', 'หมุน 90° CCW', 'เลื่อนขนาน', 'สะท้อน y=x'], ans: 1 },
+  { q: 'จุด H(6, -3) หมุน 270° CCW รอบจุดกำเนิด จะได้พิกัดใด?', opts: ['(-6, 3)', '(-3, -6)', '(3, 6)', '(6, 3)'], ans: 1 },
+  { q: 'สามเหลี่ยม ABC เลื่อนขนาน Δx = -3, Δy = 4 จุด A(1, 2) จะได้ A\' ที่ใด?', opts: ['(4, -2)', '(-2, 6)', '(-3, 6)', '(4, 6)'], ans: 1 }
+];
+
+let quizAnswers = [];
+let quizSubmitted = false;
+
+function initQuiz() {
+  quizAnswers = new Array(10).fill(null);
+  quizSubmitted = false;
+  const wrap = document.getElementById('quiz-questions-wrap');
+  const progress = document.getElementById('quiz-progress-bar');
+  wrap.innerHTML = '';
+  progress.innerHTML = '';
+
+  for (let i = 0; i < 10; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot';
+    dot.id = 'pdot-' + i;
+    progress.appendChild(dot);
+  }
+
+  QUESTIONS.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `<div class="quiz-q-text">${i+1}. ${q.q}</div>
+      <div class="quiz-options" id="opts-${i}">
+        ${q.opts.map((o,j) => `<button class="quiz-opt-btn" id="qob-${i}-${j}" onclick="selectAnswer(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+      </div>`;
+    wrap.appendChild(div);
+  });
+
+  document.getElementById('quiz-submit-btn').style.display = 'inline-flex';
+  document.getElementById('quiz-score-wrap').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+}
+
+function selectAnswer(qi, oi) {
+  if (quizSubmitted) return;
+  quizAnswers[qi] = oi;
+  for (let j = 0; j < 4; j++) {
+    const b = document.getElementById(`qob-${qi}-${j}`);
+    b.classList.remove('correct', 'wrong');
+    b.style.borderColor = j === oi ? 'var(--cyan)' : '';
+    b.style.background = j === oi ? 'rgba(0,201,255,0.12)' : '';
+  }
+  document.getElementById('pdot-' + qi).className = 'progress-dot done';
+}
+
+function submitQuiz() {
+  if (quizAnswers.filter(a => a !== null).length < 10) {
+    showNotif('โปรดตอบให้ครบทุกข้อ (' + quizAnswers.filter(a=>a!==null).length + '/10)');
+    return;
+  }
+  quizSubmitted = true;
+  let score = 0;
+  QUESTIONS.forEach((q, i) => {
+    const chosen = quizAnswers[i];
+    for (let j = 0; j < 4; j++) {
+      const b = document.getElementById(`qob-${i}-${j}`);
+      b.disabled = true;
+      b.style.borderColor = '';
+      b.style.background = '';
+      if (j === q.ans) b.classList.add('correct');
+      else if (j === chosen && j !== q.ans) b.classList.add('wrong');
+    }
+    if (chosen === q.ans) {
+      score++;
+      document.getElementById('pdot-' + i).className = 'progress-dot correct';
+    } else {
+      document.getElementById('pdot-' + i).className = 'progress-dot wrong';
+    }
+  });
+
+  document.getElementById('quiz-submit-btn').style.display = 'none';
+
+  const pct = score * 10;
+  let grade = '';
+  if (pct >= 80) grade = '🏆 ยอดเยี่ยม!';
+  else if (pct >= 60) grade = '✅ ผ่านเกณฑ์';
+  else grade = '📚 ต้องทบทวนเพิ่มเติม';
+
+  setTimeout(() => {
+    document.getElementById('quiz-score-wrap').innerHTML = `
+      <div class="quiz-score-card">
+        <div class="score-number">${score}/10</div>
+        <div class="score-label">คะแนนของคุณ — ${pct}%</div>
+        <div style="font-size:1.5rem;margin-bottom:1.5rem;">${grade}</div>
+        <button class="btn-primary btn-blue" onclick="initQuiz()">🔄 ทำใหม่</button>
+        <button class="btn-outline" style="margin-left:0.5rem;" onclick="document.getElementById('quiz-score-wrap').style.display='none';document.getElementById('quiz-container').style.display='block'">📋 ดูเฉลย</button>
+      </div>`;
+    document.getElementById('quiz-score-wrap').style.display = 'block';
+  }, 600);
+}
+
+/* ===================================================
+   NOTIFICATION
+=================================================== */
+let notifTimer;
+function showNotif(msg) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ===================================================
+   INIT
+=================================================== */
+window.addEventListener('load', () => {
+  ['translation','reflection','rotation','advanced'].forEach(id => {
+    const canvas = getCanvas(id);
+    if (canvas) {
+      const wrap = canvas.parentElement;
+      const ro = new ResizeObserver(() => {
+        if (id === 'translation') drawTranslation();
+        if (id === 'reflection') drawReflection();
+        if (id === 'rotation') drawRotation();
+        if (id === 'advanced') drawAdvGrid();
+      });
+      ro.observe(wrap);
+    }
+  });
+});
+</script>
+</body>
+</html>
